@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agustin Bustos Cazaux — Rust · Linux · Open Source</title>
+  <meta name="description" content="Agustin Bustos Cazaux — aspiring software engineer and open-source contributor working on Rust and Linux systems software.">
+  <meta name="author" content="Agustin Bustos Cazaux">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1e1e2e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agustux.github.io/">
+  <meta property="og:title" content="Agustin Bustos Cazaux">
+  <meta property="og:description" content="Aspiring software engineer · Rust · Linux · Open Source">
+
+  <link rel="canonical" href="https://agustux.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Apply saved/system theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      t = t || "dark"; // default: Mocha (dark) to match the resume
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Home"><span class="ps1-user">agustin</span><span class="ps1-at">@</span><span class="ps1-host">bustoscazaux</span></a>
+      <nav aria-label="Sections">
+        <a href="#about">whoami</a>
+        <a href="#projects">projects</a>
+        <a href="#skills">skills</a>
+        <a href="#contact">contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- whoami -->
+    <section id="about" class="hero">
+      <p class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-user">agustin</span><span class="ps1-at">@</span><span class="ps1-host">bustoscazaux</span> <span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> whoami</p>
+
+      <h1>Agustin Bustos Cazaux</h1>
+      <p class="tagline">Aspiring Software Engineer · Rust · Linux · Open Source</p>
+
+      <div class="summary">
+        <p>High school student and open-source contributor focused on Rust and Linux systems software.</p>
+        <p>As a member of the <a href="https://github.com/freedesktop-rs">freedesktop-rs</a> organization,
+          I build async <span class="nowrap">D-Bus</span> integrations for NetworkManager used by System76's COSMIC desktop,
+          from type-safe API design to release engineering and distribution packaging.</p>
+        <p>Outside of Rust, I build Android apps with Kotlin and Jetpack Compose and automate Linux
+          setups across distributions and desktop environments.</p>
+      </div>
+
+      <!-- numbers refreshed by scripts/update_stats.py -->
+      <ul class="stats" aria-label="GitHub activity">
+        <li><strong data-stat="merged_prs">41</strong> merged PRs</li>
+        <li><strong data-stat="commits">464</strong> commits</li>
+        <li><strong data-stat="contributions">520</strong> contributions in the past year</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="resume.pdf">resume.pdf</a>
+        <a class="btn" href="https://github.com/agustux">github</a>
+        <a class="btn" href="mailto:nitsuga.bc@gmail.com">email</a>
+        <a class="btn" href="https://www.credly.com/users/agustin-bustos-cazaux">credly</a>
+      </div>
+      <p class="location">Remote · open to relocation</p>
+    </section>
+
+    <!-- open source -->
+    <section id="projects">
+      <h2 class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> ls ~/open-source</h2>
+
+      <ul class="projects">
+        <li class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/freedesktop-rs">freedesktop-rs</a></h3>
+            <span class="meta">org member · Rust</span>
+          </div>
+          <p class="desc">Rust tooling for Linux desktop services</p>
+
+          <p class="sub"><a href="https://github.com/freedesktop-rs/nmrs">nmrs</a> <span class="muted">— async Rust library for NetworkManager over D-Bus (zbus, tokio)</span></p>
+          <ul class="bullets">
+            <li>Implemented secret-agent re-registration across NetworkManager restarts with D-Bus name-owner tracking, exponential backoff and lifecycle event streaming</li>
+            <li>Designed type-safe builder APIs for bridge and bond (link aggregation) profiles, backward-compatible with NetworkManager &lt; 1.46</li>
+            <li>Extended device modeling with Bridge, Bond, TUN and WireGuard types and TUN-mode detection, unblocking VPN management downstream</li>
+            <li>Hardened input validation with strict <code>std::net</code> IP/CIDR parsing and a shared WireGuard gateway validator</li>
+          </ul>
+
+          <p class="sub"><a href="https://github.com/freedesktop-rs/nmrs-gui">nmrs-gui</a> <span class="muted">— Wayland-friendly NetworkManager frontend and system tray</span></p>
+          <ul class="bullets">
+            <li>Implemented a NetworkManager secret agent handling interactive Wi-Fi, 802.1X and VPN credential requests</li>
+            <li>Built a CI/CD release pipeline that publishes the <code>nmrs-bin</code> package to the AUR on every release</li>
+            <li>Shipped a systemd user service for the tray, bound to <code>graphical-session.target</code>, across the Arch and Nix package repositories</li>
+          </ul>
+          <a class="repo" href="https://github.com/freedesktop-rs">github.com/freedesktop-rs</a>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/agustux/Pawn2Pawn">Pawn2Pawn</a></h3>
+            <span class="meta">author · Kotlin</span>
+          </div>
+          <p class="desc">encrypted P2P chess for Android</p>
+          <ul class="bullets">
+            <li>End-to-end encrypted sessions with ECDH key agreement and AES-256-GCM, using per-direction keys and counter nonces</li>
+            <li>Bluetooth and Wi-Fi Direct transports behind a shared abstraction</li>
+            <li>Perft-verified move generation; Jetpack Compose UI on an MVVM architecture</li>
+          </ul>
+          <a class="repo" href="https://github.com/agustux/Pawn2Pawn">github.com/agustux/Pawn2Pawn</a>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/itsPronay/Blankee">Blankee</a></h3>
+            <span class="meta">contributor · Kotlin</span>
+          </div>
+          <p class="desc">ambient sound mixer for Android</p>
+          <ul class="bullets">
+            <li>Integrated the Samsung Routines API</li>
+            <li>Migrated the Compose UI to Material components (modal bottom sheets, Snackbars) and off deprecated clickable-text APIs</li>
+          </ul>
+          <a class="repo" href="https://github.com/itsPronay/Blankee">github.com/itsPronay/Blankee</a>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/omnipty-terminal/omnipty">OmniPTY</a></h3>
+            <span class="meta">contributor · Rust</span>
+          </div>
+          <p class="desc">Rust terminal emulator</p>
+          <ul class="bullets">
+            <li>Implemented XDG Sound Theme Specification support for the terminal bell on Linux (libcanberra, PulseAudio fallback)</li>
+            <li>Validated and documented X11 backend support for Linux builds</li>
+          </ul>
+          <a class="repo" href="https://github.com/omnipty-terminal/omnipty">github.com/omnipty-terminal/omnipty</a>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/agustux/dots">dots</a></h3>
+            <span class="meta">author · Bash, Lua</span>
+          </div>
+          <p class="desc">Arch Linux workstation provisioning</p>
+          <ul class="bullets">
+            <li>Tested NVIDIA open GPU kernel module patches, optimizing dGPU power management for battery life and performance</li>
+            <li>Runtime hardware detection for displays, GPU drivers (incl. NVIDIA) and undervolting</li>
+          </ul>
+          <a class="repo" href="https://github.com/agustux/dots">github.com/agustux/dots</a>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/singularityos-lab/singularity-shell">singularity-shell</a></h3>
+            <span class="meta">contributor · Vala</span>
+          </div>
+          <p class="desc">desktop shell for the Singularity DE</p>
+          <ul class="bullets">
+            <li>Refactored the lid manager's D-Bus proxy setup in the Singularity desktop shell</li>
+          </ul>
+          <a class="repo" href="https://github.com/singularityos-lab/singularity-shell">github.com/singularityos-lab/singularity-shell</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- skills -->
+    <section id="skills">
+      <h2 class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> cat skills.txt</h2>
+      <dl class="kv">
+        <dt>languages</dt><dd>Rust, Kotlin, Bash, Lua, Python</dd>
+        <dt>systems</dt><dd>D-Bus (zbus), NetworkManager, systemd, async Rust (tokio)</dd>
+        <dt>platforms</dt><dd>Linux (Arch daily driver), Android (Jetpack Compose), Wayland compositors (Hyprland, Sway)</dd>
+        <dt>tooling</dt><dd>Git, GitHub Actions (CI/CD), AUR/PKGBUILD, Nix, Gradle, AutoCAD, Fusion</dd>
+        <dt>practices</dt><dd>API design, integration testing, code review, team collaboration, AI-assisted development</dd>
+      </dl>
+    </section>
+
+    <!-- certifications -->
+    <section id="certs">
+      <h2 class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> ls ~/certs</h2>
+      <ul class="certs">
+        <li>Getting Started with Cybersecurity <span class="issuer">— IBM</span></li>
+        <li>Introduction to Cybersecurity <span class="issuer">— Cisco</span></li>
+        <li>Intro to Python Programming <span class="issuer">— Sophia</span></li>
+        <li>Autodesk Certified User: AutoCAD</li>
+        <li>Autodesk Certified User: Fusion</li>
+      </ul>
+      <p class="more"><a href="https://www.credly.com/users/agustin-bustos-cazaux">verify on credly →</a></p>
+    </section>
+
+    <!-- education -->
+    <section id="education">
+      <h2 class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> cat education.md</h2>
+      <div class="edu">
+        <div class="edu-head">
+          <h3>Bullard High School</h3>
+          <span class="muted">Class of 2027</span>
+        </div>
+        <p class="muted">GPA 5.08 · Honors and AP coursework incl. AP Calculus AB, AP Precalculus</p>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact">
+      <h2 class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> contact</h2>
+      <p>Email is the best way to reach me.</p>
+      <dl class="kv">
+        <dt>email</dt><dd><a href="mailto:nitsuga.bc@gmail.com">nitsuga.bc@gmail.com</a></dd>
+        <dt>github</dt><dd><a href="https://github.com/agustux">github.com/agustux</a></dd>
+        <dt>credly</dt><dd><a href="https://www.credly.com/users/agustin-bustos-cazaux">credly.com/users/agustin-bustos-cazaux</a></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="prompt"><span class="ps1" aria-hidden="true"><span class="ps1-path">~</span> <span class="ps1-sigil">$</span></span> <span class="cursor" aria-hidden="true"></span></p>
+    <p class="muted">© <span id="year">2026</span> Agustin Bustos Cazaux</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agustin Bustos Cazaux — Resume</title>
+<!--
+  Source for /resume.pdf (not deployed). Rebuild from the repo root:
+    GH_TOKEN=$(gh auth token) python3 scripts/update_stats.py resume/resume.html   # refresh stats (optional)
+    chromium --headless=new --no-pdf-header-footer --print-to-pdf=resume.pdf resume/resume.html
+  Needs "JetBrainsMono Nerd Font" installed (text + icons).
+-->
+<style>
+  @page { size: letter; margin: 0; }
+
+  :root {
+    --base: #1e1e2e; --surface1: #45475a; --overlay0: #6c7086;
+    --subtext0: #a6adc8; --subtext1: #bac2de; --text: #cdd6f4;
+    --sapphire: #74c7ec; --blue: #89b4fa; --green: #a6e3a1; --peach: #fab387;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--base);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text);
+    padding: 54px 62px;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  b { font-weight: 700; }
+  .muted { color: var(--subtext0); }
+
+  h1 { font-size: 29px; line-height: 1.2; color: var(--sapphire); }
+  .tagline { margin-top: 4px; font-size: 13.5px; }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  .ico {
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+    color: var(--sapphire);
+    margin-right: 7px;
+  }
+
+  section { margin-top: 20px; }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 14px;
+    color: var(--sapphire);
+  }
+  h2::before { content: "##"; color: var(--overlay0); font-weight: 400; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--surface1); }
+
+  .stats { display: flex; gap: 22px; margin-top: 8px; }
+  .stats b { color: var(--peach); }
+
+  .entry + .entry { margin-top: 7px; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .row a { font-size: 11.5px; }
+  .role { margin-left: 6px; font-size: 11.5px; color: var(--green); }
+
+  ul { list-style: none; }
+  li { position: relative; padding-left: 1.6ch; color: var(--subtext1); }
+  li::before { content: "›"; position: absolute; left: 0; color: var(--sapphire); }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 17ch 1fr;
+    row-gap: 2px;
+  }
+  .kv dt { color: var(--sapphire); }
+
+  .certs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    row-gap: 2px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Agustin Bustos Cazaux</h1>
+    <p class="tagline">Aspiring Software Engineer · Rust · Linux · Open Source</p>
+    <p class="contact">
+      <a href="mailto:nitsuga.bc@gmail.com"><span class="ico">&#xf0e0;</span>nitsuga.bc@gmail.com</a>
+      <a href="https://github.com/agustux"><span class="ico">&#xf09b;</span>github.com/agustux</a>
+      <a href="https://agustux.github.io"><span class="ico">&#xf0ac;</span>agustux.github.io</a>
+      <a href="https://www.credly.com/users/agustin-bustos-cazaux"><span class="ico">&#xf0a3;</span>credly profile</a>
+      <span class="muted"><span class="ico">&#xf041;</span>Remote · open to relocation</span>
+    </p>
+  </header>
+
+  <section>
+    <h2>summary</h2>
+    <p>High school student and open-source contributor focused on Rust and Linux systems
+      software. Member of the freedesktop-rs organization, building async D-Bus integrations
+      for NetworkManager used by System76's COSMIC desktop, from type-safe API design to
+      release engineering and distribution packaging.</p>
+    <p class="stats">
+      <span><b data-stat="merged_prs">41</b> merged PRs</span>
+      <span><b data-stat="commits">464</b> commits</span>
+      <span><b data-stat="contributions">520</b> contributions in the past year</span>
+    </p>
+  </section>
+
+  <section>
+    <h2>open source</h2>
+    <div class="entry">
+      <div class="row"><span><b>freedesktop-rs</b><span class="role">org member · Rust</span></span><a href="https://github.com/freedesktop-rs">github.com/freedesktop-rs</a></div>
+      <ul>
+        <li><b>nmrs</b> — async Rust library for NetworkManager, used by System76's COSMIC desktop</li>
+        <li><b>nmrs-gui</b> — Wayland-friendly NetworkManager frontend and system tray</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span><b>Pawn2Pawn</b><span class="role">author · Kotlin</span></span><a href="https://github.com/agustux/Pawn2Pawn">github.com/agustux/Pawn2Pawn</a></div>
+      <ul><li>Peer-to-peer chess app for Android</li></ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span><b>Blankee</b><span class="role">contributor · Kotlin</span></span><a href="https://github.com/itsPronay/Blankee">github.com/itsPronay/Blankee</a></div>
+      <ul><li>Android ambient-sound app, inspired by the Linux app Blanket</li></ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span><b>OmniPTY</b><span class="role">contributor · Rust</span></span><a href="https://github.com/omnipty-terminal/omnipty">github.com/omnipty-terminal/omnipty</a></div>
+      <ul><li>Port the terminal emulator to Linux</li></ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span><b>dots</b><span class="role">author · Bash, Lua</span></span><a href="https://github.com/agustux/dots">github.com/agustux/dots</a></div>
+      <ul><li>Hardware-aware provisioning that deploys and updates Hyprland/Sway workstations on Arch</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>skills</h2>
+    <dl class="kv">
+      <dt>languages</dt><dd>Rust, Kotlin, Bash, Lua, Python</dd>
+      <dt>platforms</dt><dd>Linux (Arch daily driver), Android, Wayland compositors (Hyprland, Sway)</dd>
+      <dt>tools</dt><dd>Git, GitHub, AutoCAD, Fusion</dd>
+      <dt>practices</dt><dd>Code review, team collaboration, AI-assisted development</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>certifications</h2>
+    <div class="certs">
+      <span>Getting Started with Cybersecurity <span class="muted">— IBM</span></span>
+      <span>Introduction to Cybersecurity <span class="muted">— Cisco</span></span>
+      <span>Intro to Python Programming <span class="muted">— Sophia</span></span>
+      <span>Autodesk Certified User: AutoCAD</span>
+      <span>Autodesk Certified User: Fusion</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>education</h2>
+    <div class="row"><b>Bullard High School</b><span class="muted">Class of 2027</span></div>
+    <p class="muted">GPA 5.08 · Honors and AP coursework incl. AP Calculus AB, AP Precalculus</p>
+  </section>
+</body>
+</html>
