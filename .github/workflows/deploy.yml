@@ -31,7 +31,21 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
           USER_NAME: ${{ github.repository_owner }}
-        run: python3 scripts/update_stats.py index.html
+        run: python3 scripts/update_stats.py index.html resume/resume.html
+
+      - name: Rebuild resume PDF
+        id: pdf
+        if: steps.stats.outcome == 'success'
+        continue-on-error: true # keep the committed PDF if the rebuild fails
+        run: |
+          git diff --quiet resume/resume.html && exit 0
+          mkdir -p ~/.local/share/fonts
+          curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+            | tar -xJ -C ~/.local/share/fonts
+          if command -v fc-cache >/dev/null; then fc-cache -f; fi
+          google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=/tmp/resume.pdf resume/resume.html
+          grep -qa 'JetBrainsMonoNF-Regular' /tmp/resume.pdf # fail (keep old PDF) if the font fell back
+          mv /tmp/resume.pdf resume.pdf
 
       - name: Commit stats
         if: steps.stats.outcome == 'success'
@@ -40,6 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
+          if [ "${{ steps.pdf.outcome }}" = success ]; then git add resume/resume.html resume.pdf; fi
           git diff --cached --quiet || (git commit -m "Update stats" && git push)
 
       - name: Assemble site

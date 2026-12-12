@@ -2,7 +2,7 @@
 """Refresh GitHub stats in the page: every element with data-stat="<key>".
 
 Usage:
-    GH_TOKEN=$(gh auth token) python3 scripts/update_stats.py [index.html]
+    GH_TOKEN=$(gh auth token) python3 scripts/update_stats.py [file ...]  (default: index.html)
 
 Env: GH_TOKEN (or GITHUB_TOKEN), USER_NAME (default: agustux). Stdlib only.
 """
@@ -82,7 +82,7 @@ def update(path, stats):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "index.html"
     stats = get_stats()
-    update(path, stats)
+    for path in sys.argv[1:] or ["index.html"]:
+        update(path, stats)
     print(" | ".join(f"{k}: {v:,}" for k, v in stats.items()))
