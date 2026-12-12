@@ -37,7 +37,6 @@ def get_stats():
         """query($login: String!, $q: String!) {
              user(login: $login) {
                createdAt
-               contributionsCollection { contributionCalendar { totalContributions } }
              }
              search(query: $q, type: ISSUE) { issueCount }
            }""",
@@ -45,7 +44,7 @@ def get_stats():
         q=f"author:{USER} is:pr is:merged",
     )
 
-    # All-time commits; contributionsCollection spans at most one year per alias.
+    # All-time totals; contributionsCollection spans at most one year per alias.
     now = datetime.datetime.now(datetime.timezone.utc)
     a = datetime.datetime.fromisoformat(d["user"]["createdAt"])
     fields = []
@@ -53,7 +52,8 @@ def get_stats():
         b = min(a + datetime.timedelta(days=365), now)
         fields.append(
             f'y{len(fields)}: contributionsCollection(from: "{a.strftime(FMT)}", '
-            f'to: "{b.strftime(FMT)}") {{ totalCommitContributions }}'
+            f'to: "{b.strftime(FMT)}") {{ totalCommitContributions '
+            f"contributionCalendar {{ totalContributions }} }}"
         )
         a = b
     years = gql(
@@ -64,9 +64,9 @@ def get_stats():
     return {
         "merged_prs": d["search"]["issueCount"],
         "commits": sum(y["totalCommitContributions"] for y in years.values()),
-        "contributions": d["user"]["contributionsCollection"]["contributionCalendar"][
-            "totalContributions"
-        ],
+        "contributions": sum(
+            y["contributionCalendar"]["totalContributions"] for y in years.values()
+        ),
     }
 
 
