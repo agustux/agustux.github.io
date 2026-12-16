@@ -95,7 +95,7 @@
 
           <p class="sub"><a href="https://github.com/freedesktop-rs/nmrs">nmrs</a> <span class="muted">— async Rust library for NetworkManager over D-Bus (zbus, tokio)</span></p>
           <ul class="bullets">
-            <li>Implemented secret-agent re-registration across NetworkManager restarts with D-Bus name-owner tracking, exponential backoff and lifecycle event streaming</li>
+            <li>Implemented secret-agent re-registration across NetworkManager restarts with D-Bus name-owner tracking and exponential backoff, plus a unified event API merging cancellation, store and re-registration streams</li>
             <li>Designed type-safe builder APIs for bridge and bond (link aggregation) profiles, backward-compatible with NetworkManager &lt; 1.46</li>
             <li>Extended device modeling with Bridge, Bond, TUN and WireGuard types and TUN-mode detection, unblocking VPN management downstream</li>
             <li>Hardened input validation with strict <code>std::net</code> IP/CIDR parsing and a shared WireGuard gateway validator</li>
@@ -106,6 +106,7 @@
             <li>Implemented a NetworkManager secret agent handling interactive Wi-Fi, 802.1X and VPN credential requests</li>
             <li>Built a CI/CD release pipeline that publishes the <code>nmrs-bin</code> package to the AUR on every release</li>
             <li>Shipped a systemd user service for the tray, bound to <code>graphical-session.target</code>, across the Arch and Nix package repositories</li>
+            <li>Migrated to gpui-kit 1.0, moving window and secret-prompt flows to async tasks</li>
           </ul>
           <a class="repo" href="https://github.com/freedesktop-rs">github.com/freedesktop-rs</a>
         </li>
