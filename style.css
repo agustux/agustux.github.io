@@ -380,6 +380,7 @@ code {
   margin-bottom: 4px;
 }
 .edu h3 { font-size: 15px; }
+.edu + .edu { margin-top: 12px; }
 
 /* ---------- footer ---------- */
 
